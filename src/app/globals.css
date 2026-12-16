@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1a365d;
+  --accent: #e55b13;
+  --secondary: #f1f5f9;
+  --display-font: "Lora";
+  --body-font: "IBM Plex Sans";
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 28px;
+  --text-body-md: 16px;
+  --text-display-lg: 48px;
+  --surface: #ffffff;
+  --foreground: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  background: linear-gradient(180deg, color-mix(in srgb, #f1f5f9 92%, #1a365d), #ffffff);
+  color: #0f172a;
+  scroll-padding-top: 5rem;
+}
+
+/* Contract typography is law: headings render in the display font even when a
+   section forgets to set font-family — body-font headings made every site
+   look the same. Sections can still opt out deliberately per element. */
+h1, h2, h3, .font-display {
+  font-family: var(--display-font), var(--body-font), sans-serif;
+}
+
+/* Contract type ramp — drive hero/heading/eyebrow sizes from these so the brand's
+   intended hierarchy renders instead of stock Tailwind sizes (see buildTypeRamp). */
+.text-body-md { font-size: 16px; }
+.text-display-lg { font-size: 48px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.animation-paused {
+  animation-play-state: paused !important;
+}
